@@ -20,6 +20,7 @@ class BatteryMonitor(Node):
 
     def __init__(self):
         super().__init__('battery_monitor')
+        self.previous_result = None
         self.publisher = self.create_publisher(
             String,
             'battery_alert',
@@ -35,6 +36,10 @@ class BatteryMonitor(Node):
     def receive_battery(self, msg):
         level = msg.data
         result = judge_battery(level)
+        if result == self.previous_result:
+            return
+
+        self.previous_result = result
         alert = String()
         alert.data = result
         self.publisher.publish(alert)
