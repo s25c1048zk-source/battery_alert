@@ -3,7 +3,7 @@
 
 import rclpy
 from rclpy.node import Node
-from std_msgs.msg import Int32
+from std_msgs.msg import Int32, String
 
 def judge_battery(level):
     if level < 0 or level > 100:
@@ -20,6 +20,11 @@ class BatteryMonitor(Node):
 
     def __init__(self):
         super().__init__('battery_monitor')
+        self.publisher = self.create_publisher(
+            String,
+            'battery_alert',
+            10
+        )
         self.subscription = self.create_subscription(
             Int32,
             'battery_level',
@@ -30,6 +35,9 @@ class BatteryMonitor(Node):
     def receive_battery(self, msg):
         level = msg.data
         result = judge_battery(level)
+        alert = String()
+        alert.data = result
+        self.publisher.publish(alert)
         self.get_logger().info(f'{level}% : {result}')
 def main(args=None):
     rclpy.init(args=args)
