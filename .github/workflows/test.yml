@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Shoma Sato
+# SPDX-License-Identifier: MIT
+
+name: ROS 2 Test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+
+    steps:
+      - name: リポジトリの取得
+        uses: actions/checkout@v7
+        with:
+          path: src/battery_alert
+
+      - name: 必要なパッケージのインストール
+        run: |
+          apt-get update
+          apt-get install -y python3-pytest python3-colcon-common-extensions
+
+      - name: ビルド
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --packages-select battery_alert
+
+      - name: 自動テスト
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          cd src/battery_alert
+          python3 -m pytest test/test_battery.py test/test_communication.py -v
