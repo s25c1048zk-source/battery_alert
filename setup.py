@@ -27,6 +27,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'battery_monitor = battery_alert.battery_monitor:main',
         ],
     },
 )
