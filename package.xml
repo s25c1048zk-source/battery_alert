@@ -6,7 +6,7 @@
   <name>battery_alert</name>
   <version>0.0.0</version>
   <description>バッテリーの残量に応じて警告を出すパッケージ</description>
-  <maintainer email="isigihhvnivs@gmail.com">shoma</maintainer>
+  <maintainer email="isigihhvnivs@gmail.com">Shoma Sato</maintainer>
   <license>MIT</license>
 
   <depend>rclpy</depend>
